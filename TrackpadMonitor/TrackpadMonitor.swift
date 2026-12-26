@@ -11,6 +11,7 @@ let serviceClass = "AppleDeviceManagementHIDEventService"
 let port = IONotificationPortCreate(kIOMainPortDefault)
 var interests: [UInt64: io_object_t] = [:]
 var wasCharging = false
+var refreshTimer: Timer?
 
 func prop(_ service: io_service_t, _ key: String) -> Any? {
     IORegistryEntryCreateCFProperty(
@@ -47,9 +48,11 @@ func check() {
 
     defer { IOObjectRelease(itr) }
     var charging = false
+    var batteryPercent: Int?
     while case let service = IOIteratorNext(itr), service != 0 {
         if isCharging(service) {
             charging = true
+            batteryPercent = prop(service, "BatteryPercent") as? Int
         }
         IOObjectRelease(service)
     }
@@ -57,6 +60,11 @@ func check() {
         showNotification()
     }
     wasCharging = charging
+
+    // Always called on the main queue
+    MainActor.assumeIsolated {
+        StatusItemController.shared.update(isCharging: charging, batteryPercent: batteryPercent)
+    }
 }
 
 func showNotification() {
@@ -129,4 +137,9 @@ func watch() {
         &removedIterator
     )
     removed(nil, removedIterator)
+
+    // Battery level changes may not send any IOKit notification
+    let timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { _ in check() }
+    timer.tolerance = 10
+    refreshTimer = timer
 }

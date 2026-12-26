@@ -1,6 +1,28 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Magic Trackpad: %@, charging" : {
+      "comment" : "Menu bar battery level while charging, the argument is a percentage",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magic Trackpad: %@, in carica"
+          }
+        }
+      }
+    },
+    "Quit TrackpadMonitor" : {
+      "comment" : "Menu bar item that quits the app",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esci da TrackpadMonitor"
+          }
+        }
+      }
+    },
     "The Magic Trackpad is charging." : {
       "comment" : "Notification body shown when the trackpad starts charging",
       "localizations" : {
