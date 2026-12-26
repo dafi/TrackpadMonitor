@@ -1,3 +1,9 @@
+<p align="center">
+    <img src="https://visualdiffer.com/trackpad-monitor/icon.png"
+        alt="TrackpadMonitor icon"
+        height="130">
+</p>
+
 # TrackpadMonitor
 
 A macOS background app that shows a notification when an external Magic Trackpad starts charging. It has no window and no Dock icon.
