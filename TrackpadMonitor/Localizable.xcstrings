@@ -1,0 +1,17 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "The Magic Trackpad is charging." : {
+      "comment" : "Notification body shown when the trackpad starts charging",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il Magic Trackpad è in carica."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

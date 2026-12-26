@@ -1,0 +1,128 @@
+//
+//  TrackpadMonitor.swift
+//  TrackpadMonitor
+//
+
+import Foundation
+import IOKit
+import UserNotifications
+
+let serviceClass = "AppleDeviceManagementHIDEventService"
+let port = IONotificationPortCreate(kIOMainPortDefault)
+var interests: [UInt64: io_object_t] = [:]
+var wasCharging = false
+
+func prop(_ service: io_service_t, _ key: String) -> Any? {
+    IORegistryEntryCreateCFProperty(
+        service,
+        key as CFString,
+        kCFAllocatorDefault,
+        0
+    )?
+        .takeRetainedValue()
+}
+
+func isCharging(_ service: io_service_t) -> Bool {
+    guard let name = prop(service, "Product") as? String,
+          name.localizedCaseInsensitiveContains("trackpad"),
+          !name.contains("Internal"),
+          (prop(service, "Built-In") as? Bool) != true else {
+        return false
+    }
+
+    // Connected to the Mac by cable, or over Bluetooth while powered
+    return (prop(service, "Transport") as? String) == "USB"
+        || (prop(service, "BatteryStatusFlags") as? Int) == 3
+}
+
+func check() {
+    var itr: io_iterator_t = 0
+    guard IOServiceGetMatchingServices(kIOMainPortDefault, IOServiceMatching(serviceClass), &itr) == KERN_SUCCESS else {
+        return
+    }
+
+    defer { IOObjectRelease(itr) }
+    var charging = false
+    while case let service = IOIteratorNext(itr), service != 0 {
+        if isCharging(service) {
+            charging = true
+        }
+        IOObjectRelease(service)
+    }
+    if charging, !wasCharging {
+        showNotification()
+    }
+    wasCharging = charging
+}
+
+func showNotification() {
+    let notificationContent = UNMutableNotificationContent()
+    notificationContent.title = "Magic Trackpad"
+    notificationContent.body = NSLocalizedString(
+        "The Magic Trackpad is charging.",
+        comment: "Notification body shown when the trackpad starts charging"
+    )
+    notificationContent.sound = .default
+    UNUserNotificationCenter.current().add(
+        UNNotificationRequest(
+            identifier: "charging",
+            content: notificationContent,
+            trigger: nil
+        )
+    )
+}
+
+// Properties may be updated with a slight delay after an event
+func checkSoon() {
+    for delay in [0.0, 2, 10] {
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { check() }
+    }
+}
+
+func added(_: UnsafeMutableRawPointer?, _ itr: io_iterator_t) {
+    while case let service = IOIteratorNext(itr), service != 0 {
+        var serviceID: UInt64 = 0
+        IORegistryEntryGetRegistryEntryID(service, &serviceID)
+        var note: io_object_t = 0
+        IOServiceAddInterestNotification(port, service, kIOGeneralInterest, { _, _, _, _ in check() }, nil, &note)
+        interests[serviceID] = note
+        IOObjectRelease(service)
+    }
+    checkSoon()
+}
+
+func removed(_: UnsafeMutableRawPointer?, _ itr: io_iterator_t) {
+    while case let service = IOIteratorNext(itr), service != 0 {
+        var serviceID: UInt64 = 0
+        IORegistryEntryGetRegistryEntryID(service, &serviceID)
+        if let note = interests.removeValue(forKey: serviceID) {
+            IOObjectRelease(note)
+        }
+        IOObjectRelease(service)
+    }
+    checkSoon()
+}
+
+func watch() {
+    IONotificationPortSetDispatchQueue(port, .main)
+    var addedIterator: io_iterator_t = 0
+    var removedIterator: io_iterator_t = 0
+    IOServiceAddMatchingNotification(
+        port,
+        kIOFirstMatchNotification,
+        IOServiceMatching(serviceClass),
+        added,
+        nil,
+        &addedIterator
+    )
+    added(nil, addedIterator)
+    IOServiceAddMatchingNotification(
+        port,
+        kIOTerminatedNotification,
+        IOServiceMatching(serviceClass),
+        removed,
+        nil,
+        &removedIterator
+    )
+    removed(nil, removedIterator)
+}

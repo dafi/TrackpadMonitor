@@ -6,25 +6,35 @@
 //
 
 import Cocoa
+import ServiceManagement
+import UserNotifications
 
 @main
 class AppDelegate: NSObject, NSApplicationDelegate {
-
-    @IBOutlet var window: NSWindow!
-
-
-    func applicationDidFinishLaunching(_ aNotification: Notification) {
-        // Insert code here to initialize your application
+    func applicationDidFinishLaunching(_: Notification) {
+        registerLoginItem()
+        // The completion handler runs on a background queue
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { @Sendable _, _ in
+            DispatchQueue.main.async { watch() }
+        }
     }
 
-    func applicationWillTerminate(_ aNotification: Notification) {
-        // Insert code here to tear down your application
+    func applicationSupportsSecureRestorableState(_: NSApplication) -> Bool {
+        true
     }
 
-    func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
-        return true
+    // Skipped in Debug builds to avoid registering the copy in DerivedData
+    private func registerLoginItem() {
+        #if !DEBUG
+            guard SMAppService.mainApp.status != .enabled else {
+                return
+            }
+
+            do {
+                try SMAppService.mainApp.register()
+            } catch {
+                NSLog("Login item registration failed: \(error)")
+            }
+        #endif
     }
-
-
 }
-
