@@ -37,7 +37,11 @@ func isCharging(_ service: io_service_t) -> Bool {
 
 func check() {
     var itr: io_iterator_t = 0
-    guard IOServiceGetMatchingServices(kIOMainPortDefault, IOServiceMatching(serviceClass), &itr) == KERN_SUCCESS else {
+    guard IOServiceGetMatchingServices(
+        kIOMainPortDefault,
+        IOServiceMatching(serviceClass),
+        &itr
+    ) == KERN_SUCCESS else {
         return
     }
 
@@ -62,7 +66,7 @@ func showNotification() {
         "The Magic Trackpad is charging.",
         comment: "Notification body shown when the trackpad starts charging"
     )
-    notificationContent.sound = .default
+    notificationContent.sound = UNNotificationSound(named: UNNotificationSoundName("Charging.aiff"))
     UNUserNotificationCenter.current().add(
         UNNotificationRequest(
             identifier: "charging",

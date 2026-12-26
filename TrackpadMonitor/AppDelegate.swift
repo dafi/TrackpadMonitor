@@ -10,17 +10,32 @@ import ServiceManagement
 import UserNotifications
 
 @main
-class AppDelegate: NSObject, NSApplicationDelegate {
+class AppDelegate:
+    NSObject,
+    NSApplicationDelegate,
+    UNUserNotificationCenterDelegate {
     func applicationDidFinishLaunching(_: Notification) {
         registerLoginItem()
+        UNUserNotificationCenter.current().delegate = self
         // The completion handler runs on a background queue
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { @Sendable _, _ in
-            DispatchQueue.main.async { watch() }
+            DispatchQueue.main.async {
+                watch()
+            }
         }
     }
 
     func applicationSupportsSecureRestorableState(_: NSApplication) -> Bool {
         true
+    }
+
+    // Without this, macOS drops the sound when the app is active
+    nonisolated func userNotificationCenter(
+        _: UNUserNotificationCenter,
+        willPresent _: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        completionHandler([.banner, .list, .sound])
     }
 
     // Skipped in Debug builds to avoid registering the copy in DerivedData

@@ -46,6 +46,7 @@ To update, quit the app, replace it in `/Applications`, and open it again.
 
 - Quit the installed copy before running from Xcode, or you will get duplicate notifications.
 - Debug builds do not register as a login item.
+- Debug builds use their own bundle ID (`com.visualdiffer.TrackpadMonitor.debug`) and appear as **TrackpadMonitor Debug**, so they have separate notification settings.
 - `TrackpadMonitor.swift` detects charging through IOKit and sends the notification.
 - `AppDelegate.swift` handles startup, notification permission, and login registration.
 - `Localizable.xcstrings` contains the translations. Use `NSLocalizedString` for new strings.
