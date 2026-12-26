@@ -1,0 +1,8 @@
+.DS_Store
+
+build/
+DerivedData/
+xcuserdata/
+
+# Files containing "*.local*" will not be committed
+*.local*

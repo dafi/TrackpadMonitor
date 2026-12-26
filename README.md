@@ -12,6 +12,12 @@ Requires macOS 13 or later. Notifications are in English and Italian.
 
 ## Install
 
+Create the local configuration files, then set your team in `Signing.local.xcconfig`:
+
+```bash
+./scripts/setup-local-env.sh
+```
+
 From the terminal, build the Release version, install it in `/Applications`, and launch it:
 
 ```bash
@@ -51,3 +57,4 @@ To update, quit the app, replace it in `/Applications`, and open it again.
 - `AppDelegate.swift` handles startup, notification permission, and login registration.
 - `Localizable.xcstrings` contains the translations. Use `NSLocalizedString` for new strings.
 - App Sandbox is disabled.
+- `AppConfig.xcconfig` contains the target settings, including the bundle IDs. Signing and version live in `Signing.local.xcconfig` and `Versions.local.xcconfig`, which are not committed.

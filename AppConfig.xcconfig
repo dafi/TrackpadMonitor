@@ -1,0 +1,20 @@
+//
+//  AppConfig.xcconfig
+//  TrackpadMonitor
+//
+
+PRODUCT_BUNDLE_IDENTIFIER = com.visualdiffer.TrackpadMonitor
+// Notifications are looked up by bundle ID, so Debug must not share it with the installed copy
+PRODUCT_BUNDLE_IDENTIFIER[config=Debug] = com.visualdiffer.TrackpadMonitor.debug
+
+INFOPLIST_KEY_CFBundleDisplayName[config=Debug] = TrackpadMonitor Debug
+
+MARKETING_VERSION = $(APP_VERSION)
+CURRENT_PROJECT_VERSION = $(APP_BUNDLE_VERSION)
+
+ENABLE_HARDENED_RUNTIME = YES
+ENABLE_APP_SANDBOX = NO
+REGISTER_APP_GROUPS = YES
+
+#include "Signing.local.xcconfig"
+#include "Versions.local.xcconfig"
