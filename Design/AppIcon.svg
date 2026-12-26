@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="96 135 1060 1060">
+  <title>TrackpadMonitor</title>
+  <!-- Coordinates match Design/AppIcon-source.png (1254x1254); the viewBox crops its empty margins. -->
+  <defs>
+    <!-- Whole device silhouette: glass top plus aluminum side -->
+    <path id="body" d="M400 417 985 418C1060 418 1100 428 1099 470L1105 520C1106 536 1101 549 1096 562L1026 745C1010 789 1002 812 984 832 960 858 925 868 880 867L205 846C165 844 144 828 140 800L137 765C137 750 143 740 150 727L284 490C313 438 345 417 400 417Z"/>
+    <!-- Glass outer edge -->
+    <path id="glass" d="M400 417 985 418C1060 418 1103 428 1098 474 1096 488 1090 495 1084 511L1003 733C980 796 950 827 885 826L197 808C157 806 137 790 137 765 137 750 143 740 150 727L284 490C313 438 345 417 400 417Z"/>
+    <!-- Flat glass face, inset on the front and right edges -->
+    <path id="face" d="M400 419 985 420C1058 420 1099 431 1094 474 1092 486 1086 494 1080 509L995 731C973 789 944 818 885 817L199 801C160 799 140 787 140 764 140 750 145 741 152 728L286 491C314 440 346 419 400 419Z"/>
+    <path id="bolt" d="M700 479.500Q704 476 707 479 709 481 706.500 486L651 590.500 717 592Q726 593 720 602L555 752.500Q550 757 546.500 754 544.500 752 547 747L603.500 637 535 636Q526 634 533 626.500Z"/>
+    <clipPath id="bodyClip"><use xlink:href="#body"/></clipPath>
+    <clipPath id="glassClip"><use xlink:href="#glass"/></clipPath>
+    <clipPath id="faceClip"><use xlink:href="#face"/></clipPath>
+
+    <linearGradient id="aluminum" gradientUnits="userSpaceOnUse" x1="137" y1="0" x2="1105" y2="0">
+      <stop offset="0" stop-color="#85878b"/><stop offset=".035" stop-color="#a9abaf"/><stop offset=".07" stop-color="#a2a4a8"/><stop offset=".2" stop-color="#b6b8bc"/>
+      <stop offset=".77" stop-color="#b9babe"/><stop offset=".84" stop-color="#c9cace"/><stop offset=".875" stop-color="#a3a4a9"/><stop offset=".91" stop-color="#b0b1b5"/><stop offset="1" stop-color="#c6c7ca"/>
+    </linearGradient>
+    <linearGradient id="glassBase" gradientUnits="userSpaceOnUse" x1="560" y1="417" x2="640" y2="827">
+      <stop offset="0" stop-color="#757a81"/><stop offset=".5" stop-color="#5f646b"/><stop offset="1" stop-color="#555a61"/>
+    </linearGradient>
+    <radialGradient id="leftSheen" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(190 740) rotate(-60) scale(480 330)">
+      <stop offset="0" stop-color="#a4a8ae" stop-opacity=".55"/><stop offset="1" stop-color="#a4a8ae" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rightSheen" gradientUnits="userSpaceOnUse" cx="1060" cy="440" r="270">
+      <stop offset="0" stop-color="#a9adb3" stop-opacity=".5"/><stop offset="1" stop-color="#a9adb3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="reflection" gradientUnits="userSpaceOnUse" x1="905" y1="478" x2="775" y2="350">
+      <stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="reflectionFade" gradientUnits="userSpaceOnUse" x1="690" y1="583" x2="860" y2="502">
+      <stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="reflectionMask" maskUnits="userSpaceOnUse" x="600" y="400" width="520" height="260"><rect x="600" y="400" width="520" height="260" fill="url(#reflectionFade)"/></mask>
+    <linearGradient id="faceEdge" gradientUnits="userSpaceOnUse" x1="560" y1="417" x2="640" y2="827">
+      <stop offset="0" stop-color="#9da1a6"/><stop offset="1" stop-color="#8d9297"/>
+    </linearGradient>
+    <!-- Slab thickness: light on the far edges, dark on the near ones -->
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="520" y1="560" x2="640" y2="800">
+      <stop offset="0" stop-color="#7b8086"/><stop offset="1" stop-color="#50555a"/>
+    </linearGradient>
+    <linearGradient id="rimEdge" gradientUnits="userSpaceOnUse" x1="520" y1="560" x2="640" y2="800">
+      <stop offset="0" stop-color="#6d7177"/><stop offset="1" stop-color="#1c2023"/>
+    </linearGradient>
+    <linearGradient id="energy" gradientUnits="userSpaceOnUse" x1="590" y1="495" x2="652" y2="745">
+      <stop offset="0" stop-color="#15f3ff"/><stop offset=".3" stop-color="#2bfaff"/><stop offset=".5" stop-color="#5dfbdc"/><stop offset=".66" stop-color="#63f9a4"/><stop offset=".85" stop-color="#96fb80"/><stop offset="1" stop-color="#aefc50"/>
+    </linearGradient>
+
+    <filter id="softShadow" filterUnits="userSpaceOnUse" x="96" y="380" width="1060" height="640"><feGaussianBlur stdDeviation="27"/></filter>
+    <filter id="contactShadow" filterUnits="userSpaceOnUse" x="96" y="380" width="1060" height="640"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="480" y="430" width="290" height="380"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+
+  <!-- Ground shadow; the background stays transparent -->
+  <path d="M260 640 1105 545 1058 745C1030 835 985 906 890 906L195 890C160 882 150 830 175 780Z" fill="#111" opacity=".55" filter="url(#softShadow)"/>
+  <path d="M260 640 1088 600 1032 745C1008 815 985 873 885 873L205 853C175 850 160 830 165 800Z" fill="#111" opacity=".42" filter="url(#contactShadow)"/>
+
+  <!-- Aluminum side with bright chamfer and thin dark outline -->
+  <use xlink:href="#body" fill="url(#aluminum)"/>
+  <g clip-path="url(#bodyClip)" fill="none">
+    <use xlink:href="#body" stroke="#55575b" stroke-opacity=".6" stroke-width="3"/>
+    <use xlink:href="#glass" stroke="#f7f8f9" stroke-width="13"/>
+  </g>
+
+  <!-- Glass slab -->
+  <use xlink:href="#glass" fill="url(#rim)"/>
+  <g clip-path="url(#glassClip)"><use xlink:href="#glass" fill="none" stroke="url(#rimEdge)" stroke-width="7"/></g>
+  <use xlink:href="#face" fill="url(#glassBase)"/>
+  <g clip-path="url(#faceClip)">
+    <use xlink:href="#face" fill="url(#leftSheen)"/>
+    <use xlink:href="#face" fill="url(#rightSheen)"/>
+    <path d="M1017 420 690 591 600 400Z" fill="url(#reflection)" mask="url(#reflectionMask)"/>
+  </g>
+  <use xlink:href="#face" fill="none" stroke="url(#faceEdge)" stroke-width="2.500"/>
+
+  <!-- Charging bolt -->
+  <use xlink:href="#bolt" fill="url(#energy)" stroke="url(#energy)" stroke-width="3" opacity=".4" filter="url(#glow)"/>
+  <use xlink:href="#bolt" fill="url(#energy)"/>
+</svg>
