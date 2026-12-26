@@ -8,7 +8,7 @@
 
 A macOS background app that shows a notification when an external Magic Trackpad starts charging, and an icon in the menu bar while it charges. It has no window and no Dock icon.
 
-Requires macOS 13 or later. Notifications are in English and Italian.
+Requires macOS 15 or later. Notifications are in English and Italian.
 
 ## Install
 
