@@ -36,7 +36,7 @@ The app then starts at every login. You can check it in **System Settings → Ge
 
 ## Menu bar icon
 
-A cable icon is visible only while the trackpad is charging. Click it to see the battery percentage.
+The icon is visible only while the trackpad is charging. Click it to see the battery percentage.
 
 ## Keep the notification on screen
 

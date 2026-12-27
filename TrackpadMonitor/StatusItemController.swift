@@ -35,12 +35,16 @@ final class StatusItemController {
             return
         }
 
+        let configuration = NSImage.SymbolConfiguration(pointSize: 16, weight: .regular)
+            .applying(NSImage.SymbolConfiguration(paletteColors: [.systemRed]))
+
         let description = description(batteryPercent: batteryPercent)
         let image = NSImage(
-            systemSymbolName: "cable.connector",
+            systemSymbolName: "bolt.fill",
             accessibilityDescription: description
-        )
-        image?.isTemplate = true
+        )?
+            .withSymbolConfiguration(configuration)
+        image?.isTemplate = false
         statusItem.button?.image = image
         statusItem.button?.toolTip = description
         batteryMenuItem.title = description
