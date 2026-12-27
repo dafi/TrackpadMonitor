@@ -25,6 +25,11 @@ class AppDelegate:
         }
     }
 
+    // The trackpad may be unplugged while the Mac is off
+    func applicationWillTerminate(_: Notification) {
+        removeNotification()
+    }
+
     func applicationSupportsSecureRestorableState(_: NSApplication) -> Bool {
         true
     }

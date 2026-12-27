@@ -10,7 +10,9 @@ import UserNotifications
 let serviceClass = "AppleDeviceManagementHIDEventService"
 let port = IONotificationPortCreate(kIOMainPortDefault)
 var interests: [UInt64: io_object_t] = [:]
-var wasCharging = false
+let notificationID = "charging"
+/// Nil until the first check, so that a notification left by a previous run is removed
+var wasCharging: Bool?
 var refreshTimer: Timer?
 
 func prop(_ service: io_service_t, _ key: String) -> Any? {
@@ -56,8 +58,12 @@ func check() {
         }
         IOObjectRelease(service)
     }
-    if charging, !wasCharging {
-        showNotification()
+    if charging != wasCharging {
+        if charging {
+            showNotification()
+        } else {
+            removeNotification()
+        }
     }
     wasCharging = charging
 
@@ -77,11 +83,16 @@ func showNotification() {
     notificationContent.sound = UNNotificationSound(named: UNNotificationSoundName("Charging.aiff"))
     UNUserNotificationCenter.current().add(
         UNNotificationRequest(
-            identifier: "charging",
+            identifier: notificationID,
             content: notificationContent,
             trigger: nil
         )
     )
+}
+
+/// macOS shows delivered notifications again at login, even if they are no longer valid
+func removeNotification() {
+    UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [notificationID])
 }
 
 // Properties may be updated with a slight delay after an event
